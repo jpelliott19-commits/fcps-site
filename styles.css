@@ -531,3 +531,15 @@ select option[value=""]{color:#8C877A}
 @media (max-width:760px){#reviews{padding:36px 0 32px}#reviews h2{font-size:30px}#reviews h2 br{display:none}#reviews .kicker{margin-bottom:8px}#reviews .stars-big{margin-top:8px;font-size:20px}#reviews .stars-big span{font-size:15px}#reviews .rail{margin-top:18px}#reviews .rev{width:260px;padding:16px}#reviews .rev p{font-size:15px;line-height:1.4;margin-bottom:10px}#reviews .rev:before{margin-bottom:6px;font-size:14px}#reviews .rev footer b{font-size:15px}#reviews .rev footer span{font-size:12px}}
 @media (max-width:900px){.contact-grid{display:flex;flex-direction:column}.contact-copy{display:contents}.contact-copy .kicker,.contact-copy h2,.contact-copy .sub{order:1}.contact-grid .quote{order:2;width:100%;margin-top:8px}.contact-copy .facts{order:3;width:100%}}
 @media (max-width:900px){.contact-grid{gap:0}.contact-copy h2{margin-bottom:10px}.contact-grid .quote{margin:20px 0 26px}}
+
+/* all reviews dropdown */
+.rev-more{display:inline-flex;align-items:center;gap:10px;margin-top:34px;padding:14px 22px;border:1.5px solid var(--navy);border-radius:999px;background:transparent;color:var(--navy);font-family:var(--head);font-size:17px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s}
+.rev-more:hover{background:var(--navy);color:var(--cream)}
+.rev-more span{display:inline-block;transition:transform .25s}
+.rev-more[aria-expanded="true"] span{transform:rotate(180deg)}
+.rev-all{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px;margin-top:26px}
+.rev-all .rev{flex:none;width:auto}
+.rev-all[hidden]{display:none}
+.rev-google{grid-column:1/-1;justify-self:start;font-family:var(--head);font-size:16px;letter-spacing:.06em;text-transform:uppercase;color:#8F6D1E;text-decoration:none;border-bottom:2px solid #C79C38;padding-bottom:3px}
+.rev-google:hover{color:var(--navy);border-color:var(--navy)}
+@media (max-width:760px){.rev-more{margin-top:22px;padding:12px 18px;font-size:15px}.rev-all{grid-template-columns:1fr;gap:14px;margin-top:18px}#reviews .rev-all .rev{width:auto;padding:18px}}

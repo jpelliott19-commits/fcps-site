@@ -102,3 +102,15 @@ document.querySelectorAll("form.quote").forEach((form) => {
     else { btn.disabled = false; btn.textContent = "Get a quote"; note.textContent = "That didn't go through. Call (817) 286-7069."; }
   });
 });
+
+// "See all Google reviews" dropdown
+document.querySelectorAll("[data-rev-more]").forEach((btn) => {
+  const panel = document.getElementById(btn.getAttribute("aria-controls"));
+  if (!panel) return;
+  btn.addEventListener("click", () => {
+    const open = btn.getAttribute("aria-expanded") === "true";
+    btn.setAttribute("aria-expanded", String(!open));
+    panel.hidden = open;
+    btn.firstChild.textContent = open ? "See all Google reviews " : "Hide reviews ";
+  });
+});
