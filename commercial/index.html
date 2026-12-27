@@ -241,13 +241,17 @@ src="https://www.facebook.com/tr?id=4464781483772576&ev=PageView&noscript=1"
 <script>
   // before and after: drag, tap or arrow keys
   const ba = document.getElementById("ba");
-  let pos = 50, drag = false;
+  let pos = 50, drag = false, auto = !matchMedia("(prefers-reduced-motion: reduce)").matches;
   const set = (p) => { pos = Math.max(3, Math.min(97, p)); ba.style.setProperty("--pos", pos + "%"); ba.setAttribute("aria-valuenow", Math.round(pos)); };
   const at = (e) => { const r = ba.getBoundingClientRect(); set(((e.clientX - r.left) / r.width) * 100); };
-  ba.addEventListener("pointerdown", (e) => { drag = true; ba.setPointerCapture(e.pointerId); at(e); });
+  // sweeps back and forth on its own until someone touches it
+  let t0;
+  const sweep = (t) => { if (!auto) return; t0 ??= t; pos = 50 + 32 * Math.sin(((t - t0) / 5000) * 2 * Math.PI); ba.style.setProperty("--pos", pos + "%"); requestAnimationFrame(sweep); };
+  requestAnimationFrame(sweep);
+  ba.addEventListener("pointerdown", (e) => { auto = false; drag = true; ba.setPointerCapture(e.pointerId); at(e); });
   ba.addEventListener("pointermove", (e) => { if (drag) at(e); });
   ["pointerup", "pointercancel"].forEach((t) => ba.addEventListener(t, () => { drag = false; }));
-  ba.addEventListener("keydown", (e) => { const d = { ArrowLeft: -4, ArrowRight: 4 }[e.key]; if (d) { e.preventDefault(); set(pos + d); } });
+  ba.addEventListener("keydown", (e) => { const d = { ArrowLeft: -4, ArrowRight: 4 }[e.key]; if (d) { auto = false; e.preventDefault(); set(pos + d); } });
 
   // the call bar shows on phones only while the form is off screen
   const stick = document.getElementById("stick");
